@@ -24,6 +24,30 @@
           "value": "该猜想询问能否仅用一个统一的保留行比例下界，保证所有素数阶傅里叶截断矩阵的孤立性。"
         }
       },
+      "review": {
+        "boundary_cases": "The density inequality is closed and all primes are included. Full rows are covered by Proposition 1.12. If epsilon is at least one, the empty row set is admitted by the inequality and its entrywise condition is vacuous.",
+        "correspondence": {
+          "conclusion": "The frozen positive conclusion states that every globally real-analytic local partial Hadamard deformation is locally a row and column phase deformation.",
+          "correspondence": "Paper isolation in the dephased quotient implies the recorded curve property. The fixed Lean counterexamples are analytic, escape the phase orbit, and give nonconstant dephased curves through proper truncations.",
+          "definitions": "Definition 1.1 gives the partial Hadamard condition, Definition 1.9 gives the truncation, and Definition 1.3 gives the local smooth deformation and fixed-exponent terminology.",
+          "hypotheses": "The Lean target quantifies over a positive real epsilon, prime p and a finite row set in ZMod p satisfying the same closed cardinality bound in the reals.",
+          "reviewer": "site-review-DnvoZdfj_2tfd1ep3FZAcw_HETxeUz_3lcLCt5Z5hhA",
+          "scope": "The frozen proposition is the declared analytic specialization of the paper’s geometric conjecture. The fixed refutation is attributed to TrureTuring and the original conjecture to the three paper authors.",
+          "source_statement": "ArXiv:1706.00986v2, section 1, Conjecture 1.14, page 9 asserts a single positive density margin for all prime orders and all eligible row sets."
+        },
+        "dependencies": "The Lean target imports Mathlib. The later proof uses only the separately cited fixed TrureTuring declaration as its result, and target elaboration and proof verification run through the service and topic repository CI.",
+        "domains": "Rows are the subtype of a finite subset of ZMod p, columns are all of ZMod p, matrix entries are complex, and the deformation parameter and phase values are real.",
+        "evidence": {
+          "audit_sha256": "0fa8825e9f7a1bd918057cf7685ec00d0a15103a82420d0eb3713aa310e375fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30d85b01ff2bd018d468c338979da991d8a72c57813f14b8c183c529d6b37810"
+        },
+        "nonvacuity": "Full row sets satisfy the bound at every prime, and proper truncations deleting two rows satisfy it at sufficiently large primes for any positive margin.",
+        "preparer": "site-publication-02231bf4a3b722177f0d9e6e11ea33b5f2eebb08",
+        "reviewer": "site-review-DnvoZdfj_2tfd1ep3FZAcw_HETxeUz_3lcLCt5Z5hhA",
+        "source_sha256": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f",
+        "target_digest": "60c9bfb8be17f8a7b6d1c6f6efc42578abcebfe253a1863b5abd66300f5c3fff"
+      },
       "source": {
         "authors": [
           "Teodor Banica",
@@ -36,7 +60,7 @@
         "revision": "02231bf4a3b722177f0d9e6e11ea33b5f2eebb08",
         "sha256": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60c9bfb8be17f8a7b6d1c6f6efc42578abcebfe253a1863b5abd66300f5c3fff"
     }
   }
