@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real constant $\\varepsilon>0$ such that for every prime $p$ and every row set $S\\subseteq\\mathbb Z/p\\mathbb Z$ with $|S|\\ge(1-\\varepsilon)p$, the Fourier truncation $F_{S,p}$ is isolated?",
+      "id": "uniform-density",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧ ∀ p : ℕ, ∀ hp : p.Prime, ∀ S : Finset (ZMod p),\n    haveI : NeZero p := ⟨hp.ne_zero⟩\n    (1 - ε) * (p : ℝ) ≤ (S.card : ℝ) →\n      BanicaFourierTruncation.IsolatedPartialHadamard\n        (BanicaFourierTruncation.partialFourier p S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows are indexed by $S$ and the columns by all of $\\mathbb Z/p\\mathbb Z$. The entries are $(F_{S,p})_{sj}=\\exp(2\\pi\\mathrm{i}sj/p)$, with integer representatives for $s,j$.",
+      "id": "fourier-truncation",
+      "lean_fragment": "noncomputable def BanicaFourierTruncation.partialFourier (p : ℕ) [NeZero p]\n    (S : Finset (ZMod p)) : Matrix S (ZMod p) ℂ :=\n  fun s j => Complex.exp (2 * Real.pi * Complex.I * ((s.1.val * j.val : ℕ) : ℂ) / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partial complex Hadamard matrix has entries of modulus $1$ and pairwise orthogonal rows for the Hermitian inner product.",
+      "id": "partial-hadamard",
+      "lean_fragment": "(∀ i j, ‖H i j‖ = 1) ∧ ∀ i k, i ≠ k → ∑ j, H i j * star (H k j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every globally real-analytic curve $\\gamma$ through $F_{S,p}$ that is partial Hadamard near $t=0$",
+      "id": "deformation",
+      "lean_fragment": "ContDiff ℝ ⊤ γ ∧ γ 0 = H ∧\n    ∀ᶠ t in 𝓝 (0 : ℝ), BanicaFourierTruncation.IsPartialHadamard (γ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Lean formulation, the row and column phases are arbitrary real-valued functions $a_s(t)$ and $b_j(t)$ such that $\\gamma(t)_{sj}=(F_{S,p})_{sj}\\exp(\\mathrm{i}(a_s(t)+b_j(t)))$ for all $s,j$ and all $t$ sufficiently close to $0$. Definition 1.3 uses smooth deformations in the parameter $q=e^{\\mathrm{i}t}$ and fixed exponents for its trivial deformations. These exponents give phases $a_s(t)=t a_s$ and $b_j(t)=t b_j$.",
+      "id": "phase-triviality",
+      "lean_fragment": "∃ (a : m → ℝ → ℝ) (b : n → ℝ → ℝ), ∀ᶠ t in 𝓝 (0 : ℝ), ∀ i j,\n    γ t i j = H i j * Complex.exp (Complex.I * ((a i t + b j t : ℝ) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the paper, isolation is in the dephased space of partial complex Hadamard matrices. The Lean formulation asks whether, under the same density bound, every globally real-analytic curve $\\gamma$ through $F_{S,p}$ that is partial Hadamard near $t=0$ is given on a neighborhood of $0$ by row and column phases. The quantifier includes the full row set, for which the paper gives isolation in Proposition 1.12.",
+      "id": "isolation-and-full-row-case",
+      "lean_fragment": "∀ γ, BanicaFourierTruncation.IsDeformation H γ →\n    BanicaFourierTruncation.IsTrivialDeformation H γ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02231bf4a3b722177f0d9e6e11ea33b5f2eebb08",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the analytic curve obligation at the same density threshold. An analytic counterexample escaping arbitrary row and column phases also refutes the paper’s dephased assertion.",
+      "credit": "Teodor Banica, Duygu Özteke and Lorenzo Pittau pose Conjecture 1.14 on page 9 of arXiv:1706.00986v2. TrureTuring supplies the separately cited fixed Lean refutation of the analytic specialization.",
+      "motivation": "The conjecture asks whether a uniform lower bound on the fraction of rows retained from a prime Fourier matrix can force its isolation in the dephased space.",
+      "statement": "Does there exist a real constant $\\varepsilon>0$ such that for every prime $p$ and every row set $S\\subseteq\\mathbb Z/p\\mathbb Z$ with $|S|\\ge(1-\\varepsilon)p$, the Fourier truncation $F_{S,p}$ is isolated?\n\nIn the paper, isolation is in the dephased space of partial complex Hadamard matrices. The Lean formulation asks whether, under the same density bound, every globally real-analytic curve $\\gamma$ through $F_{S,p}$ that is partial Hadamard near $t=0$ is given on a neighborhood of $0$ by row and column phases. The quantifier includes the full row set, for which the paper gives isolation in Proposition 1.12.",
+      "title": "Banica–Özteke–Pittau Conjecture 1.14 on Fourier truncation (analytic formulation)"
+    },
+    "zh": {
+      "contribution": "目标保留密度门槛，明确要求每条满足条件的实解析曲线局部落在行列相位轨道中。逸出该轨道的解析反例也否证原文的去相位孤立性断言。",
+      "credit": "Teodor Banica、Duygu Özteke 与 Lorenzo Pittau 在 arXiv:1706.00986v2 第 9 页提出猜想 1.14。TrureTuring 的解析表述否证见单列的固定 Lean 引文。",
+      "motivation": "猜想询问是否存在一个统一的保留行比例下界，使所有素数阶傅里叶截断在去相位空间中都孤立。",
+      "statement": "是否存在实常数 $\\varepsilon>0$，使得对每个素数 $p$ 和每个满足 $|S|\\ge(1-\\varepsilon)p$ 的行指标集 $S\\subseteq\\mathbb Z/p\\mathbb Z$，傅里叶截断矩阵 $F_{S,p}$ 都是孤立的？\n\n原文讨论部分复 Hadamard 矩阵在去相位空间中的孤立性。Lean 表述询问在同一密度条件下，每条经过 $F_{S,p}$、在 $t=0$ 附近由部分 Hadamard 矩阵构成的全局实解析曲线 $\\gamma$，是否都在 $0$ 的某个邻域内由行、列相位给出。行指标集的量词包含完整行集，原文命题 1.12 已给出该情形的孤立性。",
+      "title": "Banica–Özteke–Pittau 的傅里叶截断猜想 1.14（解析表述）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174701-1C0F-BanicaOztekePittauFourierTruncationIsolation",
+  "review_scope": {
+    "boundary_cases": "The density inequality is closed and all primes are included. Full rows are covered by Proposition 1.12. If epsilon is at least one, the empty row set is admitted by the inequality and its entrywise condition is vacuous.",
+    "correspondence": {
+      "conclusion": "The frozen positive conclusion states that every globally real-analytic local partial Hadamard deformation is locally a row and column phase deformation.",
+      "correspondence": "Paper isolation in the dephased quotient implies the recorded curve property. The fixed Lean counterexamples are analytic, escape the phase orbit, and give nonconstant dephased curves through proper truncations.",
+      "definitions": "Definition 1.1 gives the partial Hadamard condition, Definition 1.9 gives the truncation, and Definition 1.3 gives the local smooth deformation and fixed-exponent terminology.",
+      "hypotheses": "The Lean target quantifies over a positive real epsilon, prime p and a finite row set in ZMod p satisfying the same closed cardinality bound in the reals.",
+      "reviewer": "site-review-DnvoZdfj_2tfd1ep3FZAcw_HETxeUz_3lcLCt5Z5hhA",
+      "scope": "The frozen proposition is the declared analytic specialization of the paper’s geometric conjecture. The fixed refutation is attributed to TrureTuring and the original conjecture to the three paper authors.",
+      "source_statement": "ArXiv:1706.00986v2, section 1, Conjecture 1.14, page 9 asserts a single positive density margin for all prime orders and all eligible row sets."
+    },
+    "dependencies": "The Lean target imports Mathlib. The later proof uses only the separately cited fixed TrureTuring declaration as its result, and target elaboration and proof verification run through the service and topic repository CI.",
+    "domains": "Rows are the subtype of a finite subset of ZMod p, columns are all of ZMod p, matrix entries are complex, and the deformation parameter and phase values are real.",
+    "nonvacuity": "Full row sets satisfy the bound at every prime, and proper truncations deleting two rows satisfy it at sufficiently large primes for any positive margin.",
+    "preparer": "site-publication-02231bf4a3b722177f0d9e6e11ea33b5f2eebb08",
+    "reviewer": "site-review-DnvoZdfj_2tfd1ep3FZAcw_HETxeUz_3lcLCt5Z5hhA",
+    "source_sha256": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f",
+    "target_digest": "60c9bfb8be17f8a7b6d1c6f6efc42578abcebfe253a1863b5abd66300f5c3fff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teodor Banica",
+      "Duygu Özteke",
+      "Lorenzo Pittau"
+    ],
+    "locator": "arXiv:1706.00986v2, §1, Conjecture 1.14 (Truncation), p. 9. Definition 1.1 is on p. 4, Definition 1.3 on p. 5, dephased isolation and Proposition 1.7 on p. 6, Definition 1.9 on p. 7, and Proposition 1.12 on p. 8.",
+    "path": "README.md",
+    "prior_credit": "The authors pose Conjecture 1.14 and discuss the one- and two-row deletions on p. 9. In the cited fixed Lean file, TrureTuring proves nonisolation after any two rows are deleted at any prime p ≥ 5 and refutes the uniform density assertion in the analytic formulation. The counterexamples are smooth and escape even arbitrary parameter-dependent row and column phases, so they also refute dephased isolation in the paper.",
+    "revision": "02231bf4a3b722177f0d9e6e11ea33b5f2eebb08",
+    "sha256": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f"
+  },
+  "source_digest": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f",
+  "sources": {
+    "README.md": {
+      "sha256": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\n/-- The Fourier matrix of prime order p restricted to rows in S, keeping every column. -/\nnoncomputable def BanicaFourierTruncation.partialFourier (p : ℕ) [NeZero p]\n    (S : Finset (ZMod p)) : Matrix S (ZMod p) ℂ :=\n  fun s j => Complex.exp (2 * Real.pi * Complex.I * ((s.1.val * j.val : ℕ) : ℂ) / p)\n\n/-- Partial complex Hadamard matrices have unit-modulus entries and orthogonal rows. -/\ndef BanicaFourierTruncation.IsPartialHadamard {m n : Type*} [Fintype n]\n    (H : Matrix m n ℂ) : Prop :=\n  (∀ i j, ‖H i j‖ = 1) ∧ ∀ i k, i ≠ k → ∑ j, H i j * star (H k j) = 0\n\n/-- A real-analytic curve through H that is partial Hadamard near zero. -/\ndef BanicaFourierTruncation.IsDeformation {m n : Type*} [Fintype m] [Fintype n]\n    (H : Matrix m n ℂ) (γ : ℝ → Matrix m n ℂ) : Prop :=\n  ContDiff ℝ ⊤ γ ∧ γ 0 = H ∧\n    ∀ᶠ t in 𝓝 (0 : ℝ), BanicaFourierTruncation.IsPartialHadamard (γ t)\n\n/-- A curve is trivial when it is locally given by row and column phases. -/\ndef BanicaFourierTruncation.IsTrivialDeformation {m n : Type*}\n    (H : Matrix m n ℂ) (γ : ℝ → Matrix m n ℂ) : Prop :=\n  ∃ (a : m → ℝ → ℝ) (b : n → ℝ → ℝ), ∀ᶠ t in 𝓝 (0 : ℝ), ∀ i j,\n    γ t i j = H i j * Complex.exp (Complex.I * ((a i t + b j t : ℝ) : ℂ))\n\n/-- Analytic isolation modulo row and column phases. -/\ndef BanicaFourierTruncation.IsolatedPartialHadamard {m n : Type*} [Fintype m] [Fintype n]\n    (H : Matrix m n ℂ) : Prop :=\n  ∀ γ, BanicaFourierTruncation.IsDeformation H γ →\n    BanicaFourierTruncation.IsTrivialDeformation H γ\n\n/-- Analytic formulation of Banica–Özteke–Pittau, Conjecture 1.14. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∀ p : ℕ, ∀ hp : p.Prime, ∀ S : Finset (ZMod p),\n    haveI : NeZero p := ⟨hp.ne_zero⟩\n    (1 - ε) * (p : ℝ) ≤ (S.card : ℝ) →\n      BanicaFourierTruncation.IsolatedPartialHadamard\n        (BanicaFourierTruncation.partialFourier p S)\n",
+    "state": "preparing",
+    "target_digest": "60c9bfb8be17f8a7b6d1c6f6efc42578abcebfe253a1863b5abd66300f5c3fff"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality is admitted at the density threshold, and the prime order ranges over all primes including two.",
+      "clause": "uniform-density",
+      "conclusion": "For every eligible row set the partial Fourier matrix satisfies the isolation predicate defined in the target.",
+      "definitions": "The finite set of residues is a Finset because the cyclic residue group at prime order p is finite.",
+      "dependencies": "The prime proof supplies the nonzero modulus instance used by the Fourier definition and real cardinality comparison.",
+      "hypotheses": "Prime order is explicit, and the premise compares the real coercion of the cardinality with the closed density threshold.",
+      "nonvacuity": "Full row sets meet the threshold at every prime. Sufficiently large primes also admit qualifying proper row sets.",
+      "quantifiers": "One positive real epsilon is chosen before the two universal quantifiers over prime order and row set.",
+      "scope_and_credit": "Conjecture 1.14 on page 9 is posed by Banica, Özteke and Pittau. The target preserves the positive density assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For S equal to the whole residue group, every row of the square Fourier matrix is present by the same formula.",
+      "clause": "fourier-truncation",
+      "conclusion": "Changing an integer representative changes the exponent by an integral multiple of two pi i, so the displayed entry agrees with the Fourier definition.",
+      "definitions": "The matrix type uses the subtype of the finite row set and the entire cyclic residue type for columns.",
+      "dependencies": "Complex.exp and the canonical ZMod representatives implement the root-of-unity entries of Definition 1.9.",
+      "hypotheses": "The prime-order specialization provides p nonzero. The natural representatives used by val are also integer representatives.",
+      "nonvacuity": "At least one row is present whenever epsilon is less than one and the density premise holds for a prime.",
+      "quantifiers": "For each row index in S and every column residue modulo p, the expression specifies one complex entry.",
+      "scope_and_credit": "Definition 1.9 on page 7 covers all finite abelian groups. Conjecture 1.14 uses its cyclic prime-order case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single row satisfies the pairwise condition vacuously and still has a unit-modulus constraint at every column.",
+      "clause": "partial-hadamard",
+      "conclusion": "Both unit modulus and pairwise row orthogonality hold for each matrix in the local deformation.",
+      "definitions": "The complex norm is the entry modulus. Conjugating the second row with star makes the finite sum its Hermitian pairing.",
+      "dependencies": "Mathlib supplies complex conjugation, the complex norm and finite summation over the column indices.",
+      "hypotheses": "The orthogonality condition applies to distinct rows and uses the finite column type as the summation domain.",
+      "nonvacuity": "Fourier entries have unit modulus and distinct full Fourier rows are orthogonal, so any row truncation meets both conditions.",
+      "quantifiers": "The first conjunct covers every entry, and the second covers each pair of distinct row indices.",
+      "scope_and_credit": "This clause instantiates Definition 1.1 on page 4 for complex matrices with finite column type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at zero fixes the base matrix. The partial Hadamard condition is local even though the curve has a global domain.",
+      "clause": "deformation",
+      "conclusion": "The predicate selects the analytic curves through the given Fourier truncation to which the isolation implication applies.",
+      "definitions": "The pinned Mathlib uses analytic order for ContDiff with top order. The neighborhood filter encodes the local matrix condition.",
+      "dependencies": "The target uses Mathlib regularity and neighborhoods. The local change of parameter q equal to exp(i t) gives the paper’s parameter near one.",
+      "hypotheses": "A globally real-analytic curve must take the value H at zero and satisfy the partial Hadamard predicate near zero.",
+      "nonvacuity": "The constant curve at a Fourier truncation meets the analytic, basepoint and local partial Hadamard conditions.",
+      "quantifiers": "Each curve has domain the whole real line. There is a neighborhood of zero on which every curve value is partial Hadamard.",
+      "scope_and_credit": "Definition 1.3 on page 5 uses locally smooth curves. The frozen manuscript states the global real-analytic specialization explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula holds also at zero, where the equality of the curve and the base matrix is required by the deformation predicate.",
+      "clause": "phase-triviality",
+      "conclusion": "The curve lies in the row and column phase orbit of H on a neighborhood of zero.",
+      "definitions": "The shared row and column contributions add in the exponent, so their exponential is the product of their unit-circle factors.",
+      "dependencies": "With q equal to exp(i t), the local real power of q in Definition 1.3 gives exactly the displayed linear choices of phases.",
+      "hypotheses": "The phase functions are arbitrary with respect to regularity. The source fixed real exponents give linear phase functions.",
+      "nonvacuity": "Zero row and column functions give the trivial representation of the constant curve.",
+      "quantifiers": "There exist row and column families of real-valued functions and a single neighborhood in which the equality holds at all entries.",
+      "scope_and_credit": "The source defines fixed-exponent trivial deformations on page 5. The frozen model permits arbitrary phase functions, in keeping with the dephased quotient on pages 2–3 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 1.9 includes full row sets and Proposition 1.12 supplies isolation there for all primes. An empty row set, if the density threshold admits it, has a vacuous entrywise phase condition.",
+      "clause": "isolation-and-full-row-case",
+      "conclusion": "Paper isolation implies the encoded isolation. An analytic curve escaping the phase orbit gives a nonconstant nearby dephased image.",
+      "definitions": "Dephasing a nonempty matrix uses row and column phases to make its reference row and column all ones.",
+      "dependencies": "Definitions 1.1, 1.3 and 1.9 and Propositions 1.7 and 1.12 supply the geometric comparison. Lean encodes the curve implication directly.",
+      "hypotheses": "Isolation in the dephased space keeps the continuous dephased image of a nearby analytic curve constant locally.",
+      "nonvacuity": "The obligations at proper truncations are substantive. The cited proof uses nonempty sets obtained by deleting two rows at primes at least five.",
+      "quantifiers": "Every curve satisfying the deformation predicate must satisfy the phase predicate at the same base matrix.",
+      "scope_and_credit": "The source authors pose geometric isolation, while TrureTuring’s pinned result refutes the analytic specialization. Its proper row sets answer the source conjecture as well.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30d85b01ff2bd018d468c338979da991d8a72c57813f14b8c183c529d6b37810",
+  "repository": "lean4human/L4H-20261209-174701-1C0F-BanicaOztekePittauFourierTruncationIsolation",
+  "reviewer_operation": "site-review-DnvoZdfj_2tfd1ep3FZAcw_HETxeUz_3lcLCt5Z5hhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1.14 on page 9 supplies the common positive margin, the quantified prime orders and subsets, the closed density bound, and the isolation conclusion. Definitions 1.1, 1.3 and 1.9 and the dephased discussion give meaning to the conditions. Proposition 1.12 covers the full row set. The frozen README states the analytic scope and arbitrary local phase functions explicitly, and the six exact source and Lean pairs account for each obligation. The two deletion expectations after the conjecture are separately located. The cited TrureTuring result supplies the refutation of the frozen positive proposition. Its proper truncation counterexamples also refute the paper’s dephased isolation assertion.",
+  "source_digest": "35ec43ef4b993510661385be1908df0961575076c02134aa141774c73ceb614f",
+  "target_id": "proposition"
+}
