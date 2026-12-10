@@ -1,6 +1,7 @@
 import Mathlib
 
 open scoped BigOperators Topology
+open scoped Matrix.Norms.Elementwise
 
 /-- The Fourier matrix of prime order p restricted to rows in S, keeping every column. -/
 noncomputable def BanicaFourierTruncation.partialFourier (p : ℕ) [NeZero p]
