@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Definition 1.9 explicitly gives F_{G,G}=F_G, and Proposition 1.12 gives isolation of the full prime Fourier matrix. If the rectangular context is read strictly, the full row case is already covered. A smaller witness epsilon in (0,1) would suffice and avoids empty row sets.",
+      "clause": "uniform-prime-density",
+      "conclusion": "The consequent is positive IsolatedPartialHadamard of the stated Fourier truncation. A proof of ¬ wishpool_target_prop settles the negative answer to the recorded question.",
+      "definitions": "Finset (ZMod p) is an arbitrary subset of the p-element residue group. S.card and p are cast to real numbers for the density comparison.",
+      "dependencies": "The paper Conjecture 1.14 on p. 9 fixes this quantifier order. Definitions 1.9 and the three curve predicates supply the mathematical meaning of the consequent.",
+      "hypotheses": "Only p.Prime, positivity of epsilon and the closed lower bound (1 − epsilon)p ≤ card S are imposed. The proof of primality supplies NeZero p for the Fourier definition.",
+      "nonvacuity": "Every prime order admits the full row set, which satisfies the bound for every epsilon > 0. The fixed dense two-row construction supplies proper sets for arbitrarily large primes at any proposed margin.",
+      "quantifiers": "The existential positive real epsilon is outside the universal natural prime p and finite row set S. The density comparison is non-strict and applies to each such S.",
+      "scope_and_credit": "Banica, Özteke and Pittau pose the positive conjecture on p. 9. The registered problem is the explicitly stated analytic specialization, with the later TrureTuring refutation credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite subtype construction includes the full set and the empty set. The latter is irrelevant to any positive witness less than one, while the full set is covered by Proposition 1.12.",
+      "clause": "fourier-truncation",
+      "conclusion": "The Lean function is exactly the cyclic Fourier matrix truncated to S, with positive Fourier exponent, unit root entries and full column set.",
+      "definitions": "Definition 1.9 on p. 7 uses w=exp(2 pi i/p), entries w^(sj), and selects only rows. Natural representatives s.1.val and j.val yield the equivalent complex exponential.",
+      "dependencies": "Definition 1.9 on p. 7 and the Fourier example on p. 1 provide the entry formula. Complex.exp and ZMod represent the same roots of unity.",
+      "hypotheses": "Prime p is nonzero, so the division by p is legitimate. The row index is a member of S and all columns remain indexed by residues modulo p.",
+      "nonvacuity": "For example S=univ is available for every prime. The upstream partial_fourier_isPartialHadamard establishes unit entries and orthogonality for the prescribed matrix.",
+      "quantifiers": "There is one complex entry for each row in the subtype S and each column in ZMod p, with no further restriction on the column set.",
+      "scope_and_credit": "The entry definition follows the paper rather than introducing any Butson regularity, prescribed contiguous rows, or additional restriction from another conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single row, distinct-row orthogonality is vacuous and unit modulus remains required. For the full square case the same equations define complex Hadamard matrices.",
+      "clause": "partial-hadamard",
+      "conclusion": "The conjunction states exactly the two defining properties of partial complex Hadamard matrices in Definition 1.1, with no orthogonality requirement on columns.",
+      "definitions": "The complex norm encodes the unit circle, and star on complex numbers is complex conjugation. Multiplication followed by a finite sum gives the Hermitian row pairing.",
+      "dependencies": "Definition 1.1 on p. 4 gives both conditions. Fintype n makes the complex Hermitian sums well-defined without a row order.",
+      "hypotheses": "The matrix has complex entries and finite columns. In the target, rows are also finite because they are indexed by the subtype of a finite set.",
+      "nonvacuity": "The Fourier entries have unit norm and distinct Fourier rows are orthogonal, as recorded in upstream partial_fourier_isPartialHadamard at lines 71–89.",
+      "quantifiers": "Every entry has norm one and every ordered pair of distinct rows has Hermitian inner product zero. The sum is over the finite entire column type.",
+      "scope_and_credit": "The partial Hadamard definition is due to the cited source, and all six corresponding target definitions have been checked against the pinned upstream file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The basepoint is included by the neighborhood condition and equality γ 0 = H. No condition of being partial Hadamard far from zero is imposed despite global analyticity.",
+      "clause": "analytic-deformation",
+      "conclusion": "An eligible analytic deformation gives a local smooth source deformation by using the circle coordinate q=exp(i t). Thus dephased source isolation entails the encoded isolation assertion.",
+      "definitions": "The fixed archive and upstream lines 29–35 explicitly identify ContDiff ℝ ⊤ with analytic order omega in pinned Mathlib. The neighborhood filter expresses validity on a neighborhood of zero.",
+      "dependencies": "Definition 1.3 and the discussion on pp. 5–6 show the source regularity and isolation concept. The elementwise Matrix norm scope in the repaired target supplies the required analytic matrix-space structure.",
+      "hypotheses": "The curve is globally real analytic, starts at H at zero, and is partial Hadamard sufficiently near zero. In the source, Definition 1.3 permits local smooth deformations in q near one.",
+      "nonvacuity": "The constant curve through a partial Hadamard Fourier matrix meets all three conditions. The pinned upstream theorem supplies actual nontrivial analytic curves for the two-row case.",
+      "quantifiers": "All curves from the entire real line to the matrix space are eligible when they satisfy the regularity, basepoint and local membership conditions.",
+      "scope_and_credit": "The analytic restriction is expressly disclosed by the frozen manuscript and problem title. It is a sufficient specialization for refuting the source conjecture, with the direction of implication preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the curve equals H and the product phases equal one for all unit entries. Individual phases need not be zero, because opposite common shifts cancel.",
+      "clause": "row-column-phases",
+      "conclusion": "The curve is locally trivial in the enlarged row-column phase class. An actual analytic curve escaping even that class is nontrivial for source fixed-exponent deformations and in the dephased quotient.",
+      "definitions": "Multiplying by exp(i(a_i(t)+b_j(t))) is precisely multiplication of a row and column by unit complex scalars. Arbitrary real-valued functions give local representatives of these phases.",
+      "dependencies": "Definition 1.3 on p. 5 and the dephased-space discussion on pp. 2 and 6 justify the phase interpretation. Upstream lines 37–45 give the same enlarged predicate.",
+      "hypotheses": "No regularity or normalization of phase functions is imposed. Definition 1.3 uses fixed real exponents a_i and b_j, giving linear functions t a_i and t b_j after circle parameterization.",
+      "nonvacuity": "The constant curve is trivial by choosing both phases zero. All source fixed-exponent trivial curves are included by choosing linear phase functions as in the manuscript.",
+      "quantifiers": "The row and column phase functions are existentially quantified before the neighborhood condition and before the universal row and column indices, so one pair of functions works locally for the entire matrix.",
+      "scope_and_credit": "The manuscript credits the source notion and identifies the broader Lean convention explicitly. The TrureTuring counterexamples escape arbitrary phases, which suffices for refutation of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full row set is explicitly included. Proposition 1.12 independently gives its isolation for prime p, and the fixed counterexamples use proper truncations with two deleted rows and p≥5.",
+      "clause": "isolation-and-direction",
+      "conclusion": "The paper property implies the encoded property, so the failure of encoded isolation for any density witness refutes the paper conjecture. The formal target keeps the positive universal statement.",
+      "definitions": "Encoded isolation is the universal implication from analytic deformation to arbitrary local row-column phases. Source isolation is geometric isolation after dephasing.",
+      "dependencies": "The implication from geometric isolation uses continuity and the phase description of the dephased quotient. The record cites upstream result at lines 276–281 for the negative direction on the formal target.",
+      "hypotheses": "A local source-isolated matrix has all sufficiently nearby partial Hadamard matrices in the same phase orbit. Every eligible analytic curve is continuous and therefore lies in that orbit locally.",
+      "nonvacuity": "The hypothesis holds for constant curves through each valid Fourier matrix. Nontriviality cannot be deduced from a mere first-order defect, and the upstream declaration asserts an actual deformation.",
+      "quantifiers": "For each density-eligible Fourier matrix the consequent quantifies over every curve, with triviality required for every curve that satisfies the deformation predicate.",
+      "scope_and_credit": "This target is only the conjecture 1.14 analytic formulation. Separate one-row and two-row predictions in the following paragraph and the defect converse in conjecture 1.8 have separate coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "完整行集包含在量词内，原文 Proposition 1.12 给出其孤立性。原文的矩形语境即使取严格子集，加入该已知情形也不改变密度问题。",
+      "clause": "chinese-statement",
+      "conclusion": "询问每条符合形变条件的曲线是否在零点某个共同邻域内由行列相位表示，对应正命题的全称蕴含。",
+      "definitions": "傅里叶截断保留所有列，行指标是模 p 整数剩余类的有限子集。中文假设中的复指数、单位模及 Hermite 正交与 Lean 定义一致。",
+      "dependencies": "论文第 4、5、6、7、8、9 页的定义及命题确定原意。实际回执的中英文公式及冻结原稿已逐项比对。",
+      "hypotheses": "闭阈值使用大于等于，基点是实参数零，在零点邻域内要求部分 Hadamard 条件，曲线采用固定 Mathlib 的全局实解析阶。",
+      "nonvacuity": "完整行集对任何正裕量满足密度条件，固定文件中任意正裕量还能找到删两行的严格截断且满足该密度条件。",
+      "quantifiers": "中文题面中的“存在实常数”先于“每个素数”和“每个行指标集”，与正实数裕量的统一存在量词一致。",
+      "scope_and_credit": "中文题面保留解析表述的限定，原猜想归 Banica、Özteke 和 Pittau，固定上游否证归 TrureTuring。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22cb85d198cb6c15fa219d0e2e6709ad6d355a3d61f865f521c3abf83a4c3230",
+  "repository": "lean4human/L4H-20261209-174701-1C0F-BanicaOztekePittauFourierTruncationIsolation",
+  "reviewer_operation": "site-review-l_LpzShkFxraU9-4f25VFR1FNK0OPY5_A-3xtniFc8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact p. 9 conjecture was compared with the frozen English and Chinese statements, including the existential positive real margin, universal prime order and arbitrary row subset, non-strict density inequality and positive isolation. The definitions and local deformation conditions on pp. 4–7, and full Fourier isolation on p. 8, account for each target clause. The analytic restriction and enlarged trivial class are explicit in the manuscript and fixed archive, with the correct implication from source geometric isolation to encoded isolation. The later refutation therefore answers the original question in the negative. Related independent questions have separate paper coordinates and are outside the registered single proposition.",
+  "source_digest": "8e3197e0c4bb9149ef2389504cba6ae7408cf7f51d8085f3a25596c46eba698b",
+  "target_id": "proposition"
+}
